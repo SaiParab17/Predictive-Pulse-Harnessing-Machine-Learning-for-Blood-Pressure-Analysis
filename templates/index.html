@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Clinical Decision Support Tool for Hypertension Risk Assessment">
+    <title>Hypertension Risk Assessment System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="medical-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="#0066cc"/>
+                    </svg>
+                    <div class="header-text">
+                        <h1>Hypertension Risk Assessment System</h1>
+                        <p class="subtitle">Clinical Decision Support Tool</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Patient Assessment Form -->
+            <div class="form-card" id="assessmentCard">
+                <div class="card-header">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h2>Patient Assessment Form</h2>
+                </div>
+
+                <form id="assessmentForm">
+                    <!-- Section A: Demographic Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-user"></i>
+                            Demographic Information
+                        </h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="required">Gender</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="gender" value="Male" required>
+                                        <span class="radio-custom">
+                                            <i class="fas fa-mars"></i> Male
+                                        </span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="gender" value="Female">
+                                        <span class="radio-custom">
+                                            <i class="fas fa-venus"></i> Female
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="age" class="required">Age Group</label>
+                                <select id="age" name="age" required>
+                                    <option value="">Select Age Group</option>
+                                    <option value="18-34">18-34 years</option>
+                                    <option value="35-50">35-50 years</option>
+                                    <option value="51-64">51-64 years</option>
+                                    <option value="65+">65+ years</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section B: Medical History -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-notes-medical"></i>
+                            Medical History
+                        </h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="required">Family History of Hypertension</label>
+                                <div class="toggle-group">
+                                    <label class="toggle-label">
+                                        <input type="radio" name="history" value="Yes" required>
+                                        <span class="toggle-custom">Yes</span>
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="radio" name="history" value="No">
+                                        <span class="toggle-custom">No</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">Current Hypertensive Patient</label>
+                                <div class="toggle-group">
+                                    <label class="toggle-label">
+                                        <input type="radio" name="patient" value="Yes" required>
+                                        <span class="toggle-custom">Yes</span>
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="radio" name="patient" value="No">
+                                        <span class="toggle-custom">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="required">
+                                    <i class="fas fa-pills"></i>
+                                    Currently Taking Medication
+                                </label>
+                                <div class="toggle-group">
+                                    <label class="toggle-label">
+                                        <input type="radio" name="medication" value="Yes" required>
+                                        <span class="toggle-custom">Yes</span>
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="radio" name="medication" value="No">
+                                        <span class="toggle-custom">No</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="diagnosis" class="required">Time Since Diagnosis</label>
+                                <select id="diagnosis" name="diagnosis" required>
+                                    <option value="">Select Duration</option>
+                                    <option value="<1 Year">Less than 1 Year</option>
+                                    <option value="1-5 Years">1-5 Years</option>
+                                    <option value="5-10 Years">5-10 Years</option>
+                                    <option value="10+ Years">10+ Years</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="required">Controlled Diet Adherence</label>
+                                <div class="toggle-group">
+                                    <label class="toggle-label">
+                                        <input type="radio" name="diet" value="Yes" required>
+                                        <span class="toggle-custom">Yes</span>
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="radio" name="diet" value="No">
+                                        <span class="toggle-custom">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section C: Clinical Symptoms -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-stethoscope"></i>
+                            Clinical Symptoms Assessment
+                        </h3>
+
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label class="required">Symptom Severity</label>
+                                <div class="severity-group">
+                                    <label class="severity-label mild">
+                                        <input type="radio" name="severity" value="Mild" required>
+                                        <span class="severity-custom">Mild</span>
+                                    </label>
+                                    <label class="severity-label moderate">
+                                        <input type="radio" name="severity" value="Moderate">
+                                        <span class="severity-custom">Moderate</span>
+                                    </label>
+                                    <label class="severity-label severe">
+                                        <input type="radio" name="severity" value="Severe">
+                                        <span class="severity-custom">Severe</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="required">
+                                    <i class="fas fa-lungs"></i>
+                                    Shortness of Breath
+                                </label>
+                                <div class="toggle-group">
+                                    <label class="toggle-label">
+                                        <input type="radio" name="breath" value="Yes" required>
+                                        <span class="toggle-custom">Yes</span>
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="radio" name="breath" value="No">
+                                        <span class="toggle-custom">No</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    <i class="fas fa-eye"></i>
+                                    Visual Changes
+                                </label>
+                                <div class="toggle-group">
+                                    <label class="toggle-label">
+                                        <input type="radio" name="visual" value="Yes" required>
+                                        <span class="toggle-custom">Yes</span>
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="radio" name="visual" value="No">
+                                        <span class="toggle-custom">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="required">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    Nosebleeds
+                                </label>
+                                <div class="toggle-group">
+                                    <label class="toggle-label">
+                                        <input type="radio" name="nosebleed" value="Yes" required>
+                                        <span class="toggle-custom">Yes</span>
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="radio" name="nosebleed" value="No">
+                                        <span class="toggle-custom">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section D: Vital Signs -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-heartbeat"></i>
+                            Vital Signs - Blood Pressure
+                        </h3>
+
+                        <div class="bp-info">
+                            <div class="bp-gauge">
+                                <div class="gauge-section normal">Normal</div>
+                                <div class="gauge-section elevated">Elevated</div>
+                                <div class="gauge-section high">High</div>
+                                <div class="gauge-section crisis">Crisis</div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="systolic" class="required">Systolic BP Range (mmHg)</label>
+                                <select id="systolic" name="systolic" required>
+                                    <option value="">Select Range</option>
+                                    <option value="<100">Less than 100</option>
+                                    <option value="100 - 110">100 - 110</option>
+                                    <option value="111 - 120">111 - 120</option>
+                                    <option value="121- 130">121 - 130</option>
+                                    <option value="130+">130 or Higher</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="diastolic" class="required">Diastolic BP Range (mmHg)</label>
+                                <select id="diastolic" name="diastolic" required>
+                                    <option value="">Select Range</option>
+                                    <option value="<60">Less than 60</option>
+                                    <option value="60 - 80">60 - 80</option>
+                                    <option value="81 - 90">81 - 90</option>
+                                    <option value="91 - 100">91 - 100</option>
+                                    <option value="100+">100 or Higher</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-chart-line"></i>
+                            Assess Risk
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i>
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Section (Initially Hidden) -->
+            <div class="results-card" id="resultsCard" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-file-medical-alt"></i>
+                    <h2>Assessment Results</h2>
+                </div>
+
+                <div class="result-content">
+                    <div class="result-badge" id="resultBadge">
+                        <span id="resultStage">HYPERTENSION STAGE-1</span>
+                    </div>
+
+                    <div class="confidence-section">
+                        <div class="confidence-label">
+                            <span>Prediction Confidence</span>
+                            <span id="confidenceValue">95.2%</span>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="risk-indicator">
+                        <span class="risk-label">Risk Level:</span>
+                        <span class="risk-value" id="riskLevel">MODERATE</span>
+                    </div>
+
+                    <div class="recommendations">
+                        <h3><i class="fas fa-clipboard-check"></i> Clinical Recommendations</h3>
+                        <ul id="recommendationsList">
+                            <li>Monitor blood pressure regularly</li>
+                            <li>Continue current medication regimen</li>
+                            <li>Maintain low-sodium diet</li>
+                            <li>Schedule follow-up in 3 months</li>
+                        </ul>
+                    </div>
+
+                    <div class="action-items">
+                        <h3><i class="fas fa-tasks"></i> Action Items for Healthcare Provider</h3>
+                        <ul id="actionsList">
+                            <li>Review current medication effectiveness</li>
+                            <li>Order comprehensive metabolic panel</li>
+                            <li>Assess patient compliance with treatment plan</li>
+                        </ul>
+                    </div>
+
+                    <div class="timestamp">
+                        <i class="fas fa-clock"></i>
+                        <span>Assessment Date: <span id="assessmentTime"></span></span>
+                    </div>
+
+                    <div class="result-actions">
+                        <button type="button" class="btn btn-primary" onclick="window.print()">
+                            <i class="fas fa-print"></i>
+                            Print Results
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="resetAssessment()">
+                            <i class="fas fa-arrow-left"></i>
+                            New Assessment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Emergency Alert (Shown only for Crisis) -->
+                <div class="emergency-alert" id="emergencyAlert" style="display: none;">
+                    <div class="alert-content">
+                        <i class="fas fa-ambulance"></i>
+                        <strong>IMMEDIATE MEDICAL ATTENTION REQUIRED</strong>
+                        <p>Hypertensive Crisis Detected - Activate Emergency Protocol</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="disclaimer">
+                <i class="fas fa-info-circle"></i>
+                <strong>Disclaimer:</strong> This tool provides clinical decision support. Final diagnosis should be made by qualified healthcare professionals.
+            </div>
+            <div class="footer-info">
+                <p>Version 1.0 | HIPAA Compliant | Privacy Protected</p>
+                <p>&copy; 2026 Hypertension Assessment System. For technical support, contact your IT department.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner">
+            <div class="heartbeat">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <p>Analyzing patient data...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Assessment completed successfully!</span>
+    </div>
+
+    <script>
+        // Form Validation and Submission
+        const form = document.getElementById('assessmentForm');
+        const resultsCard = document.getElementById('resultsCard');
+        const assessmentCard = document.getElementById('assessmentCard');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            // Show loading
+            loadingOverlay.style.display = 'flex';
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                // Hide loading
+                loadingOverlay.style.display = 'none';
+
+                if (result.success) {
+                    displayResults(result);
+                    smoothScroll(resultsCard);
+                } else {
+                    showToast(result.message || 'An error occurred', 'error');
+                }
+            } catch (error) {
+                loadingOverlay.style.display = 'none';
+                showToast('Failed to connect to server. Please try again.', 'error');
+                console.error('Error:', error);
+            }
+        });
+
+        function validateForm() {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (field.type === 'radio') {
+                    const radioGroup = form.querySelectorAll(`[name="${field.name}"]`);
+                    const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                    if (!isChecked) {
+                        isValid = false;
+                        field.closest('.form-group').classList.add('error');
+                    } else {
+                        field.closest('.form-group').classList.remove('error');
+                    }
+                } else if (!field.value) {
+                    isValid = false;
+                    field.classList.add('error');
+                } else {
+                    field.classList.remove('error');
+                }
+            });
+
+            return isValid;
+        }
+
+        function displayResults(result) {
+            // Update result badge
+            const resultBadge = document.getElementById('resultBadge');
+            const resultStage = document.getElementById('resultStage');
+            resultStage.textContent = result.prediction.toUpperCase();
+
+            // Set color based on stage
+            resultBadge.className = 'result-badge ' + getStageClass(result.prediction);
+
+            // Update confidence
+            document.getElementById('confidenceValue').textContent = result.confidence + '%';
+            document.getElementById('confidenceFill').style.width = result.confidence + '%';
+
+            // Update risk level
+            document.getElementById('riskLevel').textContent = result.risk_level;
+            document.getElementById('riskLevel').className = 'risk-value ' + getRiskClass(result.risk_level);
+
+            // Update recommendations
+            const recommendationsList = document.getElementById('recommendationsList');
+            recommendationsList.innerHTML = '';
+            result.recommendations.forEach(rec => {
+                const li = document.createElement('li');
+                li.textContent = rec;
+                recommendationsList.appendChild(li);
+            });
+
+            // Update action items
+            const actionsList = document.getElementById('actionsList');
+            actionsList.innerHTML = '';
+            result.action_items.forEach(action => {
+                const li = document.createElement('li');
+                li.textContent = action;
+                actionsList.appendChild(li);
+            });
+
+            // Update timestamp
+            document.getElementById('assessmentTime').textContent = new Date().toLocaleString();
+
+            // Show emergency alert for crisis
+            const emergencyAlert = document.getElementById('emergencyAlert');
+            if (result.prediction.toLowerCase().includes('crisis')) {
+                emergencyAlert.style.display = 'block';
+            } else {
+                emergencyAlert.style.display = 'none';
+            }
+
+            // Show results card
+            resultsCard.style.display = 'block';
+            resultsCard.classList.add('fade-in');
+
+            showToast('Assessment completed successfully!', 'success');
+        }
+
+        function getStageClass(stage) {
+            stage = stage.toLowerCase();
+            if (stage.includes('normal')) return 'stage-normal';
+            if (stage.includes('stage-1')) return 'stage-1';
+            if (stage.includes('stage-2')) return 'stage-2';
+            if (stage.includes('crisis')) return 'stage-crisis';
+            return 'stage-1';
+        }
+
+        function getRiskClass(risk) {
+            risk = risk.toLowerCase();
+            if (risk === 'low') return 'risk-low';
+            if (risk === 'moderate') return 'risk-moderate';
+            if (risk === 'high') return 'risk-high';
+            if (risk === 'critical') return 'risk-critical';
+            return 'risk-moderate';
+        }
+
+        function resetAssessment() {
+            resultsCard.style.display = 'none';
+            form.reset();
+            smoothScroll(assessmentCard);
+        }
+
+        function smoothScroll(element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const icon = toast.querySelector('i');
+
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toast.classList.add('error');
+                icon.className = 'fas fa-exclamation-circle';
+            } else {
+                toast.classList.remove('error');
+                icon.className = 'fas fa-check-circle';
+            }
+
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Form reset handler
+        form.addEventListener('reset', function() {
+            document.querySelectorAll('.error').forEach(el => {
+                el.classList.remove('error');
+            });
+        });
+
+        // Print styles
+        window.onbeforeprint = function() {
+            assessmentCard.style.display = 'none';
+        };
+
+        window.onafterprint = function() {
+            assessmentCard.style.display = 'block';
+        };
+
+        // Accessibility: Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && resultsCard.style.display === 'block') {
+                resetAssessment();
+            }
+        });
+    </script>
+</body>
+</html>
